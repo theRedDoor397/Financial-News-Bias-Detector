@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>财经新闻情感偏差检测</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="tabs">
+      <button id="tabPage" class="tab active">当前页分析</button>
+      <button id="tabText" class="tab">粘贴文本</button>
+    </div>
+
+    <div id="panelPage" class="panel">
+      <button id="analyzeBtn" class="round-btn">分析当前页面</button>
+      <div class="hint">支持财联社及财经新闻白名单站点；其他页面点击后自动注入分析（需为新闻正文页）。</div>
+      <div class="result" id="resultPage"><div class="placeholder">打开财经新闻页面后点击上方按钮</div></div>
+    </div>
+
+    <div id="panelText" class="panel hidden">
+      <textarea id="textInput" rows="8" placeholder="粘贴新闻正文…（支持纯文本）"></textarea>
+      <div class="meta-row">
+        <input id="mediaInput" placeholder="媒体（可选，用于文风/利益关联）" />
+        <input id="authorInput" placeholder="作者（可选）" />
+      </div>
+      <button id="analyzeTextBtn" class="round-btn">分析文本</button>
+      <div class="result" id="resultText"><div class="placeholder">粘贴新闻正文后点击按钮</div></div>
+    </div>
+
+    <details id="reviewPanel" class="review">
+      <summary>待审公司（兜底识别，未入库）<span id="reviewCount" class="rqcount"></span></summary>
+      <div class="hint">以下公司名由后缀规则识别、尚未在 company_db 中。核对后用「导出」生成可粘贴的库条目，回填 data/company_db.js。</div>
+      <div id="reviewList" class="rqlist"></div>
+      <div class="rqbtns">
+        <button id="reviewExportBtn" class="mini-btn">导出库条目</button>
+        <button id="reviewClearBtn" class="mini-btn danger">清空</button>
+      </div>
+      <textarea id="reviewExport" class="rqexport hidden" rows="6" readonly></textarea>
+    </details>
+  </div>
+
+  <!-- 数据与引擎（与 manifest content_scripts 保持同一份文件；popup 内本地执行粘贴模式分析） -->
+  <script src="../data/regions.js"></script>
+  <script src="../data/lexicon.js"></script>
+  <script src="../data/industry.js"></script>
+  <script src="../data/media_db.js"></script>
+  <script src="../data/company_db.js"></script>
+  <script src="../data/author_db.js"></script>
+  <script src="../data/media_db.synced.js"></script>
+  <script src="../data/author_db.synced.js"></script>
+  <script src="../scripts/analyzer.js"></script>
+  <script src="../scripts/review-queue.js"></script>
+  <script src="../scripts/text-parser.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

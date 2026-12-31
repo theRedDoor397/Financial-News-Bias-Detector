@@ -1,0 +1,13 @@
+{
+  "name": "fin-sent-tools",
+  "private": true,
+  "description": "财经新闻情感偏差检测插件 — 离线工具（MySQL 同步脚本与冒烟测试），不随扩展打包",
+  "scripts": {
+    "sync": "node sync_mysql.mjs",
+    "sync:dry": "node sync_mysql.mjs --dry-run",
+    "smoke": "node smoke_test.mjs"
+  },
+  "dependencies": {
+    "mysql2": "^3.11.0"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "_comment": "复制本文件为 sync_config.json 并填入真实凭据。sync_config.json 仅本机使用：不进扩展、不进版本库。sources 可含多个数据库，结果合并统计。",
+  "sources": [
+    {
+      "name": "media",
+      "host": "127.0.0.1",
+      "port": 3306,
+      "user": "mediauser",
+      "password": "在此填入密码",
+      "database": "media",
+      "charset": "utf8"
+    }
+  ]
+}

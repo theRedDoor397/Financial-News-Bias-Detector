@@ -1,0 +1,19 @@
+mysql数据库
+
+config = {
+        "user":'mediauser1',
+        "password":'Ant@i!m3di@',
+        "host":"202.120.22.28",
+        "port":53306,
+        "charset":"utf8",
+        "db":'media'
+}
+
+config = {
+        "user":'mediauser1',
+        "password":'M3d1@u53r',
+        "host":"202.120.22.28",
+        "port":2204,
+        "charset":"utf8",
+        "db":'media2'
+}

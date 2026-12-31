@@ -1,0 +1,23 @@
+{
+  "_comment": "凭据来自项目内 mysql.txt。仅本机使用：不进扩展、不进版本库。",
+  "sources": [
+    {
+      "name": "media",
+      "host": "202.120.22.28",
+      "port": 53306,
+      "user": "mediauser1",
+      "password": "Ant@i!m3di@",
+      "database": "media",
+      "charset": "utf8"
+    },
+    {
+      "name": "media2",
+      "host": "202.120.22.28",
+      "port": 2204,
+      "user": "mediauser1",
+      "password": "M3d1@u53r",
+      "database": "media2",
+      "charset": "utf8"
+    }
+  ]
+}

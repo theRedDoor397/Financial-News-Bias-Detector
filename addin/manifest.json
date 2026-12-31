@@ -1,0 +1,66 @@
+{
+  "manifest_version": 3,
+  "name": "财经新闻情感偏差检测",
+  "version": "0.2.0",
+  "description": "分析财经新闻的可靠性、潜在情感偏差与失真原因：情感词频/标点/Benford/媒体与作者文风/地域行业利益关联。",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.cls.cn/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "财经新闻情感偏差检测"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.cls.cn/detail/*",
+        "https://www.stcn.com/*",
+        "https://www.21jingji.com/*",
+        "https://www.yicai.com/*",
+        "https://www.nbd.com.cn/*",
+        "https://www.eeo.com.cn/*",
+        "https://finance.sina.com.cn/*",
+        "https://*.eastmoney.com/a/*",
+        "https://www.cnstock.com/*",
+        "https://www.jrj.com.cn/*",
+        "https://finance.jrj.com.cn/*",
+        "https://finance.people.com.cn/*",
+        "https://www.chinanews.com.cn/cj/*",
+        "https://www.ce.cn/*",
+        "https://wallstreetcn.com/*",
+        "https://www.wallstreetcn.com/*",
+        "https://www.jiemian.com/*",
+        "https://www.thepaper.cn/newsDetail_*",
+        "https://36kr.com/p/*",
+        "https://m.36kr.com/p/*"
+      ],
+      "js": [
+        "data/regions.js",
+        "data/lexicon.js",
+        "data/industry.js",
+        "data/media_db.js",
+        "data/company_db.js",
+        "data/author_db.js",
+        "data/media_db.synced.js",
+        "data/author_db.synced.js",
+        "scripts/analyzer.js",
+        "scripts/review-queue.js",
+        "scripts/text-parser.js",
+        "scripts/parser-generic.js",
+        "scripts/parser-cls.js",
+        "scripts/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
